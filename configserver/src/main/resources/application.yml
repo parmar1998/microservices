@@ -1,11 +1,21 @@
 spring:
   application:
-    name: "configserver"
+    name: configserver
+
   profiles:
-    active: native
+    active: git
+
   cloud:
     config:
       server:
-        search-loactions: "classpath:/config"
+        git:
+          uri: "https://github.com/parmar1998/config_properties.git"
+          default-label: main
+          timeout: 5
+          clone-on-start: true
+          force-pull: true
+        # search-locations: "classpath:/config"
+encrypt:
+  key: "45IJDBCIBADSICBADIUBADS9U3189Y23498YBDBVCEAD9"
 server:
- port: 8071
+  port: 8071
